@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickFMV: Fair Market Value · Quick Apps LLC</title>
+<meta name="description" content="QuickFMV for iPhone and iPad: take a picture of an item, see what it's worth from recent sales, and make a bill of sale.">
+<meta name="theme-color" content="#0F2A4A">
+<link rel="canonical" href="https://www.quiqapps.com/quickfmv/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick Apps LLC">
+<meta property="og:title" content="QuickFMV: Fair Market Value">
+<meta property="og:description" content="Take a picture. See what it's worth. Make a bill of sale.">
+<meta property="og:url" content="https://www.quiqapps.com/quickfmv/">
+<meta property="og:image" content="https://www.quiqapps.com/quickfmv/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: the company's navy world. Hero with the app icon and a drawn value card, a 3-step rail, a feature grid, the free plan, a privacy band. */
+:root { --navy:#0F2A4A; --navy-deep:#0A1F38; --navy-line:#24476F; --ink:#fff; --mist:#DCE6F2; --muted:#A9BCD3; --bolt:#FDE047; --cyan:#22C3E6;
+  --display:"Bricolage Grotesque","Avenir Next","Helvetica Neue",Arial,sans-serif; --body:"DM Sans","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { background:var(--navy); }
+body { margin:0; background:var(--navy); color:var(--ink); font:400 1.0625rem/1.6 var(--body); padding-inline:20px; overflow-x:hidden; }
+.wrap { max-width:1120px; margin-inline:auto; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--bolt); outline-offset:3px; border-radius:6px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:24px; }
+.brand { text-decoration:none; font:800 1.3rem/1 var(--display); letter-spacing:-0.02em; }
+.brand span { color:var(--cyan); }
+nav { display:flex; gap:28px; font-weight:500; font-size:.95rem; }
+nav a { text-decoration:none; color:var(--muted); }
+nav a:hover { color:var(--ink); }
+
+.hero { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:48px; padding-block:48px 88px; }
+.hero > div { min-width:0; }
+.app { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.app img { width:64px; height:64px; border-radius:15px; border:1px solid var(--navy-line); }
+.app b { display:block; font:800 1.25rem/1.1 var(--display); letter-spacing:-0.02em; }
+.app small { color:var(--muted); font-size:.92rem; }
+.eyebrow { font:500 .78rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--bolt); }
+h1 { font:800 clamp(2.5rem,6vw,4.6rem)/0.98 var(--display); letter-spacing:-0.035em; margin:0 0 22px; text-wrap:balance; }
+h1 em { font-style:normal; color:var(--bolt); }
+.lede { color:var(--muted); font-size:1.15rem; max-width:40ch; margin:0 0 30px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.btn { display:inline-flex; align-items:center; padding:14px 22px; border-radius:999px; font:700 1rem/1 var(--body); text-decoration:none; }
+.btn-primary { background:var(--bolt); color:var(--navy); }
+.btn-ghost { border:1.5px solid var(--navy-line); color:var(--ink); }
+.btn-ghost:hover { background:var(--navy-deep); }
+.soon { display:inline-flex; align-items:center; padding:14px 22px; border-radius:999px; background:var(--bolt); color:var(--navy); font:700 1rem/1 var(--body); }
+
+/* Drawn example, not a screenshot */
+.demo { justify-self:center; width:min(100%,380px); background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:28px; padding:22px; display:grid; gap:14px; }
+.demo .item { display:flex; gap:14px; align-items:center; }
+.thumb { flex:none; width:64px; height:64px; border-radius:14px; border:1px solid var(--navy-line); display:grid; place-items:center; }
+.thumb svg { width:34px; height:34px; }
+.demo .item b { font:700 1.1rem/1.2 var(--display); }
+.demo .item small { display:block; color:var(--muted); font-size:.85rem; margin-top:3px; }
+.value { background:var(--navy); border:1px solid var(--navy-line); border-radius:20px; padding:18px; }
+.label { font:500 .68rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+.amount { font:800 2.6rem/1 var(--display); letter-spacing:-0.03em; color:var(--bolt); margin:10px 0 6px; }
+.value p { margin:0; color:var(--muted); font-size:.9rem; }
+.sales { list-style:none; margin:14px 0 0; padding:12px 0 0; border-top:1px solid var(--navy-line); display:grid; gap:8px; font-size:.9rem; color:var(--mist); }
+.sales li { display:flex; justify-content:space-between; gap:12px; }
+.sales span { color:var(--muted); }
+.demo .add { text-align:center; background:var(--bolt); color:var(--navy); border-radius:999px; padding:13px; font-weight:700; }
+.note { text-align:center; color:var(--muted); font-size:.78rem; margin:0; }
+
+section { padding-block:72px; border-top:1px solid var(--navy-line); }
+h2 { font:800 clamp(1.9rem,4vw,2.75rem)/1.05 var(--display); letter-spacing:-0.03em; margin:12px 0 14px; text-wrap:balance; }
+.section-intro { color:var(--muted); max-width:56ch; margin:0 0 40px; }
+.steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); counter-reset:step; }
+.steps li { position:relative; padding:28px 24px 0 0; border-top:2px solid var(--navy-line); min-width:0; }
+.steps li::before { counter-increment:step; content:counter(step,decimal-leading-zero); position:absolute; top:-13px; left:0; background:var(--navy); padding-right:10px; font:500 .8rem/24px var(--mono); color:var(--bolt); letter-spacing:.1em; }
+.steps li:last-child { border-top-color:var(--bolt); }
+.steps h3, .card h3 { font:700 1.25rem/1.2 var(--display); margin:0 0 8px; }
+.steps p, .card p { margin:0; color:var(--muted); font-size:.98rem; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.card { background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:20px; padding:28px; min-width:0; }
+.card svg { width:36px; height:36px; margin-bottom:18px; }
+.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.plans .card ul { margin:12px 0 0; padding-left:1.1em; color:var(--mist); font-size:.98rem; }
+.band { margin-block:24px 64px; border:0; background:var(--bolt); color:var(--navy); border-radius:28px; padding:52px clamp(24px,5vw,64px); }
+.band .eyebrow { color:var(--navy); opacity:.7; }
+.band p { margin:0; font-size:1.08rem; max-width:62ch; }
+.band a { font-weight:700; }
+.fine { color:var(--muted); font-size:.9rem; max-width:70ch; margin:28px 0 0; }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-block:0 40px; color:var(--muted); font-size:.9rem; }
+@media (max-width:860px) {
+  nav { display:none; }
+  .hero { grid-template-columns:1fr; padding-block:24px 64px; gap:40px; }
+  .grid, .plans { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr; row-gap:40px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="Quick Apps LLC home">Quick<span>Apps</span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#plans">Plans</a>
+      <a href="support/">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="app">
+          <img src="icon.png" alt="QuickFMV app icon" width="64" height="64">
+          <div><b>QuickFMV</b><small>Item Value &amp; Bill of Sale · iPhone and iPad</small></div>
+        </div>
+        <h1>Take a picture. <em>See what it’s worth.</em></h1>
+        <p class="lede">QuickFMV names your item from a photo, shows what similar items sold for, and turns your list into a bill of sale that is ready to sign.</p>
+        <div class="actions">
+          <span class="soon">Coming soon to the App Store</span>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="Example of a price result">
+        <div class="item">
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22v-4a12 12 0 0 1 24 0v4"/><rect x="4" y="21" width="7" height="10" rx="3"/><rect x="25" y="21" width="7" height="10" rx="3"/></svg></div>
+          <div><b>Wireless headphones</b><small>Named from your photo</small></div>
+        </div>
+        <div class="value">
+          <div class="label">Value</div>
+          <div class="amount">$189</div>
+          <p>Middle of 8 recent sales, $165 to $210</p>
+          <ul class="sales">
+            <li>Black, with case <span>$192</span></li>
+            <li>Silver, used <span>$185</span></li>
+            <li>Black, with cable <span>$178</span></li>
+          </ul>
+        </div>
+        <div class="add">Add to list</div>
+        <p class="note">Example for illustration, not a real lookup.</p>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="eyebrow">How it works</div>
+      <h2>From photo to signed paper in three steps</h2>
+      <p class="section-intro">Selling a few things, splitting up a household or clearing out a garage? Get a fair number for each item without the guesswork.</p>
+      <ol class="steps">
+        <li><h3>Take a picture</h3><p>Snap the item or choose a photo. Apple Intelligence names it on your device, or you type the name yourself.</p></li>
+        <li><h3>See the value</h3><p>QuickFMV looks up recent sales of similar items and shows the value, the range and the sales behind it.</p></li>
+        <li><h3>Make the bill of sale</h3><p>Add your items to a list, pick the seller and buyer from your contacts, and share a clean PDF.</p></li>
+      </ol>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">Features</div>
+      <h2>A number you can show your work for</h2>
+      <p class="section-intro">Every value says where it came from, so both sides can see why the price is fair.</p>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30V6M5 30h26M11 24v-6M18 24V12M25 24v-9"/></svg>
+          <h3>Backed by recent sales</h3>
+          <p>Values come from what similar items sold for, with the sales listed so you can open them and check.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 28l3-9 13-13 6 6-13 13-9 3zM20 9l6 6"/></svg>
+          <h3>An estimate when there’s no data</h3>
+          <p>No sales found? Enter what you paid and the item’s condition, or set your own value.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h13l6 6v22H9zM22 4v6h6M14 18h9M14 24h9"/></svg>
+          <h3>Bill of sale as a PDF</h3>
+          <p>Seller, buyer, items, serial numbers, values and signature lines on one tidy page. Save it or share it.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="13" r="6"/><path d="M6 31a12 12 0 0 1 24 0"/></svg>
+          <h3>Seller and buyer from Contacts</h3>
+          <p>Pick each person from your contacts and choose which details appear on the bill.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V7h5M26 7h5v5M31 24v5h-5M10 29H5v-5M11 14v8M16 14v8M21 14v8M25 14v8"/></svg>
+          <h3>Scan serial numbers</h3>
+          <p>Point the camera at a serial number to add it to an item, so the bill says exactly what was sold.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="22" height="15" rx="3"/><path d="M12 16v-5a6 6 0 0 1 12 0v5"/></svg>
+          <h3>Private by design</h3>
+          <p>Photos are named on your device and never uploaded. No account, no ads, no tracking.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="eyebrow">Plans</div>
+      <h2>Free to start</h2>
+      <p class="section-intro">Try it on a few items first. Add more only when you need them.</p>
+      <div class="plans">
+        <article class="card">
+          <h3>Free</h3>
+          <p>For the occasional sale.</p>
+          <ul><li>10 price lookups a week</li><li>One bill of sale, up to 3 items</li><li>Estimates and your own values are always free</li></ul>
+        </article>
+        <article class="card">
+          <h3>Lookup packs</h3>
+          <p>Pay once, use them whenever.</p>
+          <ul><li>25 or 100 lookups that never expire</li><li>Removes the bill and item limits</li></ul>
+        </article>
+        <article class="card">
+          <h3>Pro</h3>
+          <p>For people who sell often.</p>
+          <ul><li>Unlimited lookups and items</li><li>Monthly or yearly</li></ul>
+        </article>
+      </div>
+      <p class="fine">Prices are shown in the app. Values are estimates for reference only and are not a certified appraisal.</p>
+    </section>
+
+    <section class="band">
+      <div class="eyebrow">Your privacy</div>
+      <h2>Your stuff stays on your device</h2>
+      <p>Your photos, list, contacts and bills of sale stay on your iPhone or iPad. Only an item’s name is sent out, to look up prices. Read the <a href="privacy/">privacy policy</a> or visit <a href="support/">support</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Quick Apps LLC · Made by Quick Apps · <a href="/">quiqapps.com</a></span>
+    <span><a href="support/">Support</a> · <a href="privacy/">Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>
