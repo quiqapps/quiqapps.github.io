@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickDelete Pro: Video Cleaner · Quick Apps LLC</title>
+<meta name="description" content="QuickDelete Pro for iPhone and iPad: find the videos that take the most space, keep only the parts you want, and clear out exact duplicates.">
+<meta name="theme-color" content="#0F2A4A">
+<link rel="canonical" href="https://www.quiqapps.com/quickdelete/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick Apps LLC">
+<meta property="og:title" content="QuickDelete Pro: Video Cleaner">
+<meta property="og:description" content="Find your biggest videos. Keep only the good parts. Free up space.">
+<meta property="og:url" content="https://www.quiqapps.com/quickdelete/">
+<meta property="og:image" content="https://www.quiqapps.com/quickdelete/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: the company's navy world. Hero with the app icon and a drawn video list with a keep range, a 3-step rail, a feature grid, a privacy band. */
+:root { --navy:#0F2A4A; --navy-deep:#0A1F38; --navy-line:#24476F; --ink:#fff; --mist:#DCE6F2; --muted:#A9BCD3; --bolt:#FDE047; --cyan:#22C3E6;
+  --display:"Bricolage Grotesque","Avenir Next","Helvetica Neue",Arial,sans-serif; --body:"DM Sans","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { background:var(--navy); }
+body { margin:0; background:var(--navy); color:var(--ink); font:400 1.0625rem/1.6 var(--body); padding-inline:20px; overflow-x:hidden; }
+.wrap { max-width:1120px; margin-inline:auto; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--bolt); outline-offset:3px; border-radius:6px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:24px; }
+.brand { text-decoration:none; font:800 1.3rem/1 var(--display); letter-spacing:-0.02em; }
+.brand span { color:var(--cyan); }
+nav { display:flex; gap:28px; font-weight:500; font-size:.95rem; }
+nav a { text-decoration:none; color:var(--muted); }
+nav a:hover { color:var(--ink); }
+
+.hero { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:48px; padding-block:48px 88px; }
+.hero > div { min-width:0; }
+.app { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.app img { width:64px; height:64px; border-radius:15px; border:1px solid var(--navy-line); }
+.app b { display:block; font:800 1.25rem/1.1 var(--display); letter-spacing:-0.02em; }
+.app small { color:var(--muted); font-size:.92rem; }
+.eyebrow { font:500 .78rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--bolt); }
+h1 { font:800 clamp(2.5rem,6vw,4.6rem)/0.98 var(--display); letter-spacing:-0.035em; margin:0 0 22px; text-wrap:balance; }
+h1 em { font-style:normal; color:var(--bolt); }
+.lede { color:var(--muted); font-size:1.15rem; max-width:40ch; margin:0 0 30px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.btn { display:inline-flex; align-items:center; padding:14px 22px; border-radius:999px; font:700 1rem/1 var(--body); text-decoration:none; }
+.btn-primary { background:var(--bolt); color:var(--navy); }
+.btn-ghost { border:1.5px solid var(--navy-line); color:var(--ink); }
+.btn-ghost:hover { background:var(--navy-deep); }
+.soon { display:inline-flex; align-items:center; padding:14px 22px; border-radius:999px; background:var(--bolt); color:var(--navy); font:700 1rem/1 var(--body); }
+
+/* Drawn example, not a screenshot */
+.demo { justify-self:center; width:min(100%,380px); background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:28px; padding:22px; display:grid; gap:14px; }
+.label { font:500 .68rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+.files { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.files li { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; background:var(--navy); border:1px solid var(--navy-line); border-radius:16px; padding:10px 14px 10px 10px; }
+.files .thumb { width:44px; height:44px; border-radius:10px; border:1px solid var(--navy-line); display:grid; place-items:center; }
+.files .thumb svg { width:16px; height:16px; }
+.files b { display:block; font:700 1rem/1.2 var(--display); }
+.files small { color:var(--muted); font-size:.8rem; }
+.files .size { font:800 1.05rem/1 var(--display); color:var(--bolt); white-space:nowrap; }
+.keep { background:var(--navy); border:1px solid var(--navy-line); border-radius:20px; padding:16px 18px 18px; }
+.keep p { margin:10px 0 14px; color:var(--mist); font-size:.92rem; }
+.keep p b { color:var(--bolt); }
+.track { position:relative; height:14px; border-radius:999px; background:var(--navy-line); }
+.track i { position:absolute; top:0; bottom:0; border-radius:999px; background:var(--bolt); }
+.track i::before, .track i::after { content:""; position:absolute; top:50%; width:20px; height:20px; margin-top:-10px; border-radius:50%; background:#fff; border:3px solid var(--bolt); }
+.track i::before { left:-10px; } .track i::after { right:-10px; }
+.demo .add { text-align:center; background:var(--bolt); color:var(--navy); border-radius:999px; padding:13px; font-weight:700; }
+.note { text-align:center; color:var(--muted); font-size:.78rem; margin:0; }
+
+section { padding-block:72px; border-top:1px solid var(--navy-line); }
+h2 { font:800 clamp(1.9rem,4vw,2.75rem)/1.05 var(--display); letter-spacing:-0.03em; margin:12px 0 14px; text-wrap:balance; }
+.section-intro { color:var(--muted); max-width:56ch; margin:0 0 40px; }
+.steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); counter-reset:step; }
+.steps li { position:relative; padding:28px 24px 0 0; border-top:2px solid var(--navy-line); min-width:0; }
+.steps li::before { counter-increment:step; content:counter(step,decimal-leading-zero); position:absolute; top:-13px; left:0; background:var(--navy); padding-right:10px; font:500 .8rem/24px var(--mono); color:var(--bolt); letter-spacing:.1em; }
+.steps li:last-child { border-top-color:var(--bolt); }
+.steps h3, .card h3 { font:700 1.25rem/1.2 var(--display); margin:0 0 8px; }
+.steps p, .card p { margin:0; color:var(--muted); font-size:.98rem; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.card { background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:20px; padding:28px; min-width:0; }
+.card svg { width:36px; height:36px; margin-bottom:18px; }
+.band { margin-block:24px 64px; border:0; background:var(--bolt); color:var(--navy); border-radius:28px; padding:52px clamp(24px,5vw,64px); }
+.band .eyebrow { color:var(--navy); opacity:.7; }
+.band p { margin:0; font-size:1.08rem; max-width:62ch; }
+.band a { font-weight:700; }
+.fine { color:var(--muted); font-size:.9rem; max-width:70ch; margin:28px 0 0; }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-block:0 40px; color:var(--muted); font-size:.9rem; }
+@media (max-width:860px) {
+  nav { display:none; }
+  .hero { grid-template-columns:1fr; padding-block:24px 64px; gap:40px; }
+  .grid { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr; row-gap:40px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="Quick Apps LLC home">Quick<span>Apps</span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="support/">Support</a>
+      <a href="privacy/">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="app">
+          <img src="icon.png" alt="QuickDelete Pro app icon" width="64" height="64">
+          <div><b>QuickDelete Pro</b><small>Video Cleaner · iPhone and iPad</small></div>
+        </div>
+        <h1>Find your biggest videos. <em>Keep only the good parts.</em></h1>
+        <p class="lede">QuickDelete Pro lists the videos in a folder from largest to smallest, lets you keep just the parts worth keeping, and clears out exact duplicates.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6846636613">Get it on the App Store</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="demo" aria-label="Example of a video list and a keep range">
+        <div class="label">Largest first</div>
+        <ul class="files">
+          <li><div class="thumb"><svg viewBox="0 0 16 16" fill="#FDE047" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></div><div><b>Beach day</b><small>12:08 · 4.26 MB/s</small></div><span class="size">3.1 GB</span></li>
+          <li><div class="thumb"><svg viewBox="0 0 16 16" fill="#FDE047" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></div><div><b>School play</b><small>24:31 · 1.22 MB/s</small></div><span class="size">1.8 GB</span></li>
+          <li><div class="thumb"><svg viewBox="0 0 16 16" fill="#FDE047" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></div><div><b>Birthday</b><small>06:45 · 2.30 MB/s</small></div><span class="size">932 MB</span></li>
+        </ul>
+        <div class="keep">
+          <div class="label">Beach day</div>
+          <p>Keep <b>1:40</b> of 12:08</p>
+          <div class="track" aria-hidden="true"><i style="left:38%;width:14%"></i></div>
+        </div>
+        <div class="add">Export</div>
+        <p class="note">Example for illustration, not a screenshot.</p>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="eyebrow">How it works</div>
+      <h2>From a full device to free space in three steps</h2>
+      <p class="section-intro">A few long videos usually take most of the room. Find them, keep the moments that matter and let the rest go.</p>
+      <ol class="steps">
+        <li><h3>Pick a folder</h3><p>Choose a folder in the Files app: On My iPhone, iCloud Drive, a USB drive or an SD card.</p></li>
+        <li><h3>See what takes the space</h3><p>Every video shows its size, length and MB/s, largest first, as tiles or a list.</p></li>
+        <li><h3>Trim or delete</h3><p>Drag the range bar over the parts to keep and tap Export, or send a video you don’t need to the Trash.</p></li>
+      </ol>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">Features</div>
+      <h2>Built to free up space fast</h2>
+      <p class="section-intro">Everything is one or two taps away, and deleted files go to the Trash first, so you can change your mind.</p>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30V6M5 30h26M11 24V10M18 24v-9M25 24v-5"/></svg>
+          <h3>Biggest videos on top</h3>
+          <p>Sort by size, or by MB/s to spot videos that are large for their length. Filter by size and search by folder name.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="4"/><circle cx="9" cy="26" r="4"/><path d="M12.5 12.5L31 27M12.5 23.5L31 9"/></svg>
+          <h3>Keep only the good parts</h3>
+          <p>Mark one or more time ranges and export them as a new, smaller file, without re-encoding when possible.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="18" height="18" rx="3"/><path d="M13 27v1a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V16a3 3 0 0 0-3-3h-1"/></svg>
+          <h3>Find duplicate files</h3>
+          <p>Finds files that are exactly identical, including in subfolders. You review the list and decide which copies go.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24M14 10V6h8v4M9 10l2 21h14l2-21M15 16v9M21 16v9"/></svg>
+          <h3>Trash and undo</h3>
+          <p>Deleted videos and replaced originals go to the Trash first. Restore one file or all of them, or empty it to free the space.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a3 3 0 0 1 3-3h7l4 4h11a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>
+          <h3>Works with your folders</h3>
+          <p>Use any folder you can open in Files, on your device, in iCloud Drive or on a connected drive.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="22" height="15" rx="3"/><path d="M12 16v-5a6 6 0 0 1 12 0v5"/></svg>
+          <h3>Private by design</h3>
+          <p>Everything happens on your device. No account, no ads, no tracking, no data collected.</p>
+        </article>
+      </div>
+      <p class="fine">One purchase on the App Store, with no subscription and no in-app purchases. Needs iOS or iPadOS 17.6 or later.</p>
+    </section>
+
+    <section class="band">
+      <div class="eyebrow">Your privacy</div>
+      <h2>Your videos never leave your device</h2>
+      <p>QuickDelete Pro does not connect to the internet and collects nothing. Read the <a href="privacy/">privacy policy</a> or visit <a href="support/">support</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Quick Apps LLC · Made by Quick Apps · <a href="/">quiqapps.com</a></span>
+    <span><a href="support/">Support</a> · <a href="privacy/">Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>
