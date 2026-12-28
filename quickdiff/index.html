@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickDiff: Folder Compare · Quick Apps LLC</title>
+<meta name="description" content="QuickDiff for iPhone and iPad: compare two folders, see which files are missing or different, and sync them with one tap.">
+<meta name="theme-color" content="#0F2A4A">
+<meta name="apple-itunes-app" content="app-id=6846334858">
+<link rel="canonical" href="https://www.quiqapps.com/quickdiff/">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick Apps LLC">
+<meta property="og:title" content="QuickDiff: Folder Compare">
+<meta property="og:description" content="Compare two folders. See every difference. Sync them with one tap.">
+<meta property="og:url" content="https://www.quiqapps.com/quickdiff/">
+<meta property="og:image" content="https://www.quiqapps.com/quickdiff/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: the company's navy world. Hero with the app icon and a real screenshot in a phone frame, a 3-step rail, the four result badges, a feature grid, a privacy band. */
+:root { --navy:#0F2A4A; --navy-deep:#0A1F38; --navy-line:#24476F; --ink:#fff; --mist:#DCE6F2; --muted:#A9BCD3; --bolt:#FDE047; --cyan:#22C3E6;
+  --display:"Bricolage Grotesque","Avenir Next","Helvetica Neue",Arial,sans-serif; --body:"DM Sans","Helvetica Neue",Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html { background:var(--navy); scroll-behavior:smooth; }
+body { margin:0; background:var(--navy); color:var(--ink); font:400 1.0625rem/1.6 var(--body); padding-inline:20px; overflow-x:hidden; }
+.wrap { max-width:1120px; margin-inline:auto; }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--bolt); outline-offset:3px; border-radius:6px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:24px; }
+.brand { text-decoration:none; font:800 1.3rem/1 var(--display); letter-spacing:-0.02em; }
+.brand span { color:var(--cyan); }
+nav { display:flex; gap:28px; font-weight:500; font-size:.95rem; }
+nav a { text-decoration:none; color:var(--muted); }
+nav a:hover { color:var(--ink); }
+
+.hero { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:48px; padding-block:48px 88px; }
+.hero > div { min-width:0; }
+.app { display:flex; align-items:center; gap:14px; margin-bottom:26px; }
+.app img { width:64px; height:64px; border-radius:15px; border:1px solid var(--navy-line); }
+.app b { display:block; font:800 1.25rem/1.1 var(--display); letter-spacing:-0.02em; }
+.app small { color:var(--muted); font-size:.92rem; }
+.eyebrow { font:500 .78rem/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--bolt); }
+h1 { font:800 clamp(2.5rem,6vw,4.6rem)/0.98 var(--display); letter-spacing:-0.035em; margin:0 0 22px; text-wrap:balance; }
+h1 em { font-style:normal; color:var(--bolt); }
+.lede { color:var(--muted); font-size:1.15rem; max-width:42ch; margin:0 0 30px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.btn { display:inline-flex; align-items:center; padding:14px 22px; border-radius:999px; font:700 1rem/1 var(--body); text-decoration:none; }
+.btn-primary { background:var(--bolt); color:var(--navy); }
+.btn-primary:hover { filter:brightness(1.06); }
+.btn-ghost { border:1.5px solid var(--navy-line); color:var(--ink); }
+.btn-ghost:hover { background:var(--navy-deep); }
+.trust { list-style:none; display:flex; flex-wrap:wrap; gap:8px 22px; padding:0; margin:26px 0 0; color:var(--mist); font-size:.92rem; }
+.trust li::before { content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--bolt); margin-right:9px; vertical-align:middle; }
+
+.phone { justify-self:center; width:min(100%,320px); background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:44px; padding:10px; }
+.phone img { display:block; width:100%; height:auto; border-radius:35px; }
+
+section { padding-block:72px; border-top:1px solid var(--navy-line); }
+h2 { font:800 clamp(1.9rem,4vw,2.75rem)/1.05 var(--display); letter-spacing:-0.03em; margin:12px 0 14px; text-wrap:balance; }
+.section-intro { color:var(--muted); max-width:56ch; margin:0 0 40px; }
+.steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,1fr); counter-reset:step; }
+.steps li { position:relative; padding:28px 24px 0 0; border-top:2px solid var(--navy-line); min-width:0; }
+.steps li::before { counter-increment:step; content:counter(step,decimal-leading-zero); position:absolute; top:-13px; left:0; background:var(--navy); padding-right:10px; font:500 .8rem/24px var(--mono); color:var(--bolt); letter-spacing:.1em; }
+.steps li:last-child { border-top-color:var(--bolt); }
+.steps h3, .card h3 { font:700 1.25rem/1.2 var(--display); margin:0 0 8px; }
+.steps p, .card p { margin:0; color:var(--muted); font-size:.98rem; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.results { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+.card { background:var(--navy-deep); border:1px solid var(--navy-line); border-radius:20px; padding:28px; min-width:0; }
+.card svg { width:36px; height:36px; margin-bottom:18px; }
+/* The app's own badge colors, so the page matches what people see in the app */
+.badge { display:inline-grid; place-items:center; min-width:44px; height:36px; padding-inline:10px; border-radius:9px; font:700 .95rem/1 var(--body); margin-bottom:18px; }
+.badge.a { background:#EAF1FF; color:#295AB0; }
+.badge.b { background:#F9EDE0; color:#7D471F; }
+.badge.d { background:#F1EAFB; color:#5E3E96; }
+.badge.m { background:#E6ECF4; color:#33496B; }
+.band { margin-block:24px 64px; border:0; background:var(--bolt); color:var(--navy); border-radius:28px; padding:52px clamp(24px,5vw,64px); }
+.band .eyebrow { color:var(--navy); opacity:.7; }
+.band p { margin:0; font-size:1.08rem; max-width:62ch; }
+.band a { font-weight:700; }
+.fine { color:var(--muted); font-size:.9rem; max-width:70ch; margin:28px 0 0; }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-block:0 40px; color:var(--muted); font-size:.9rem; }
+@media (max-width:860px) {
+  nav { display:none; }
+  .hero { grid-template-columns:1fr; padding-block:24px 64px; gap:40px; }
+  .grid { grid-template-columns:1fr; }
+  .results { grid-template-columns:repeat(2,1fr); }
+  .steps { grid-template-columns:1fr; row-gap:40px; }
+}
+@media (max-width:480px) { .results { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="Quick Apps LLC home">Quick<span>Apps</span></a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#features">Features</a>
+      <a href="support/">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="app">
+          <img src="icon.png" alt="QuickDiff app icon" width="64" height="64">
+          <div><b>QuickDiff</b><small>Folder Compare · iPhone and iPad</small></div>
+        </div>
+        <h1>Two folders. <em>Every difference.</em></h1>
+        <p class="lede">QuickDiff compares any two folders, shows which files are missing or different, and syncs them with one tap. Know your backup is complete before you need it.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6846334858">Get it on the App Store</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <ul class="trust">
+          <li>No account</li>
+          <li>No ads</li>
+          <li>No tracking</li>
+        </ul>
+      </div>
+      <div class="phone">
+        <img src="screenshot.jpg" width="780" height="1695" alt="QuickDiff on iPhone comparing an iPhone Photos folder with a Backup Drive folder and listing 11 differences">
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="eyebrow">How it works</div>
+      <h2>From two folders to in sync in three steps</h2>
+      <p class="section-intro">Did the copy finish? Is everything on the backup drive? Stop checking file by file.</p>
+      <ol class="steps">
+        <li><h3>Pick two folders</h3><p>Choose Folder A and Folder B from the Files app. iCloud Drive, your device, a USB drive or an SD card all work.</p></li>
+        <li><h3>Tap Start</h3><p>QuickDiff scans both folders and every subfolder, with live progress. You can cancel at any time.</p></li>
+        <li><h3>Sync what’s missing</h3><p>Review the list, then copy the missing files to either side in one tap.</p></li>
+      </ol>
+    </section>
+
+    <section id="results">
+      <div class="eyebrow">Results</div>
+      <h2>Every file gets a clear answer</h2>
+      <p class="section-intro">Four filters with live counts. Tap any file to see its size and modified date on each side.</p>
+      <div class="results">
+        <article class="card"><span class="badge a">A</span><h3>Only in A</h3><p>Files that exist in the first folder and are missing from the second.</p></article>
+        <article class="card"><span class="badge b">B</span><h3>Only in B</h3><p>Files that exist in the second folder and are missing from the first.</p></article>
+        <article class="card"><span class="badge d">Diff</span><h3>Different size</h3><p>Files in both folders that are not the same size.</p></article>
+        <article class="card"><span class="badge m">Match</span><h3>Match</h3><p>Files that are the same on both sides. Nothing to do.</p></article>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">Features</div>
+      <h2>Built for backups you can trust</h2>
+      <p class="section-intro">One job, done well: tell you what’s different, and fix it when you say so.</p>
+      <div class="grid">
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10l3 4h15v16H4zM12 20h12M12 25h7"/></svg>
+          <h3>Every subfolder included</h3>
+          <p>Folders are compared all the way down, so a file buried five levels deep is still found.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h24M23 6l6 6-6 6M31 24H7M13 18l-6 6 6 6"/></svg>
+          <h3>Transfer your way</h3>
+          <p>Copy A to B, copy B to A, or match both sides. Overwriting is a separate choice with a clear warning first.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M24 24l7 7"/></svg>
+          <h3>Instant search</h3>
+          <p>Type part of a name to find a file in the results, however long the list is.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h24M14 10V6h8v4M9 10l2 20h14l2-20M15 16v9M21 16v9"/></svg>
+          <h3>Clean up either side</h3>
+          <p>Delete duplicates or files you don’t want after you review them. The app asks before it deletes.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3L7 20h10l-2 13 14-18H19z"/></svg>
+          <h3>Fast on large libraries</h3>
+          <p>Made for folders with thousands of photos and videos. It remembers your folders and last results.</p>
+        </article>
+        <article class="card">
+          <svg viewBox="0 0 36 36" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="16" width="22" height="15" rx="3"/><path d="M12 16v-5a6 6 0 0 1 12 0v5"/></svg>
+          <h3>Private by design</h3>
+          <p>Everything happens on your device. No account, no ads, no tracking, no data collected.</p>
+        </article>
+      </div>
+      <p class="fine">QuickDiff works with any location the Files app can open. Transfers and deletes act directly on your files and can’t be undone, so keep a backup of anything important.</p>
+    </section>
+
+    <section class="band">
+      <div class="eyebrow">Your privacy</div>
+      <h2>Everything happens on your device</h2>
+      <p>QuickDiff does not connect to the internet and collects no data. Read the <a href="privacy/">privacy policy</a> or visit <a href="support/">support</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Quick Apps LLC · Made by Quick Apps · <a href="/">quiqapps.com</a></span>
+    <span><a href="support/">Support</a> · <a href="privacy/">Privacy</a></span>
+  </footer>
+</div>
+</body>
+</html>
